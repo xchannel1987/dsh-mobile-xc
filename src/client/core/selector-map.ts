@@ -196,6 +196,14 @@ export const SELECTOR_MAP: SelectorEntry[] = [
     optional: true,
   },
   {
+    selector: '.hHd-Xa_panelUnpin',
+    dshVersion: '0.2.2-rc.5',
+    usedBy: '移动端隐藏面板入口的「取消固定」图钉（misc.css；图钉绝对定位盖住图标按钮右侧导致误触）',
+    reason: '图钉是绝对定位按钮，压在面板入口右上角；无 data-* 语义锚，只能按哈希类收口',
+    fallback: '若漂移：图钉在移动端恢复显示并继续盖住入口右上角（点击变难点，取消固定本身仍可用）',
+    optional: true,
+  },
+  {
     selector: '.hHd-Xa_panelTitle',
     dshVersion: '0.2.2-rc.1',
     usedBy: '同上：隐藏按钮文字只留图标（misc.css）',

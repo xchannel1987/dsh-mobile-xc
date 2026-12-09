@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.17] - 2026-12-05
+
+### Fixed
+- **移动端抽屉顶部「插件 / 自动化任务 / 更多」图标条右上角点不动、点了变成「取消固定」**：
+  DSH 0.2.2 在每个面板入口右侧渲染一枚「从侧边栏取消固定」图钉（`.hHd-Xa_panelUnpin`，
+  `position:absolute; top:2; right:0`，28x28，默认 `opacity:0`、hover/focus 浮现；触屏 tap 后
+  `:hover` 会粘住使它显形）。桌面宽侧栏靠 `.panelEntryWide`
+  的 `padding-right:38px` 给它让位；而本插件在 ≤1023px 把入口压成 40px 方形图标按钮并
+  `padding:0`，图钉正好压在按钮右上角（覆盖约 28x28，接近七成面积）→ 点图标命中的是图钉的
+  「取消固定」，面板打不开。修复（misc.css）：≤1023px 下
+  `.hHd-Xa_panelList .hHd-Xa_panelUnpin { display: none !important }`；取消固定仍可在「更多」
+  菜单里操作（vendor 的 pin 开关就在该菜单）。桌面（≥1024px）保持 vendor 原样，零影响。
+  selector-map 登记 `.hHd-Xa_panelUnpin`（optional，漂移仅恢复图钉显示）。
+
 ## [0.6.16] - 2026-11-18
 
 ### Fixed
