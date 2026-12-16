@@ -11,6 +11,7 @@ import { createHideAddWorkspaceTask } from './workspace-compat.ts'
 import { createSettingsPanelTask } from './settings-panel.ts'
 import { createHeaderScrollTask } from './header-scroll.ts'
 import { createTurnRailTask } from './rail-preview.ts'
+import { createPanelCompactTask } from './panel-compact.ts'
 
 export function registerDrawerTasks(core: ReconcilerCore, toggleSidebar: () => void): () => void {
   const removeMarker = core.register(createFrameMarkerTask())
@@ -31,11 +32,13 @@ export function registerCompatTasks(core: ReconcilerCore): () => void {
   const removeSettingsPanel = core.register(createSettingsPanelTask())
   const removeHeaderScroll = core.register(createHeaderScrollTask())
   const removeTurnRail = core.register(createTurnRailTask())
+  const removePanelCompact = core.register(createPanelCompactTask())
   return () => {
     removeMarket()
     removeHideAdd()
     removeSettingsPanel()
     removeHeaderScroll()
     removeTurnRail()
+    removePanelCompact()
   }
 }

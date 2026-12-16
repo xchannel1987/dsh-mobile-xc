@@ -15,10 +15,16 @@ export interface XcConfig {
   readonly headerScroll: boolean
   /** 移动端轮次导航（对话右侧轮次刻度条：点击预览轮次、再点同一刻度跳转）。 */
   readonly turnRail: boolean
+  /**
+   * 抽屉面板入口图标精简展示（默认开）：把「插件 / 自动化任务 / 更多」压成一行 40px
+   * 纯图标按钮（隐藏文字、右侧 trailing 与「取消固定」图钉），图标与工作区文件夹图标对齐。
+   * 关闭后恢复宿主默认的三行「图标 + 文字」列表与图钉。
+   */
+  readonly compactPanelIcons: boolean
 }
 
 const KEY = 'dsh-mobile-xc.config'
-const DEFAULTS: XcConfig = { swipeEnabled: true, dshmarketNavFix: true, pwaEnabled: true, drawerRefresh: false, headerScroll: true, turnRail: true }
+const DEFAULTS: XcConfig = { swipeEnabled: true, dshmarketNavFix: true, pwaEnabled: true, drawerRefresh: false, headerScroll: true, turnRail: true, compactPanelIcons: true }
 
 function load(): XcConfig {
   if (typeof localStorage === 'undefined') return { ...DEFAULTS }
