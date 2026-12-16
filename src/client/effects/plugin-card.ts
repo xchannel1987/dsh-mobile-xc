@@ -44,6 +44,7 @@ const FIELDS: Array<{ key: string; label: string; hint: string }> = [
   { key: 'dshmarketNavFix', label: 'dshmarket 设置导航修复', hint: '窄屏保留设置导航，防止市场页死路' },
   { key: 'pwaEnabled', label: 'PWA 离线缓存', hint: '关闭后立即卸载缓存，页面走网络' },
   { key: 'drawerRefresh', label: '抽屉刷新按钮', hint: '侧栏底部刷新入口，PWA 无下拉刷新时的手动刷新（默认隐藏）' },
+  { key: 'compactPanelIcons', label: '抽屉图标精简展示', hint: '移动端把「插件 / 自动化任务 / 更多」压成一行纯图标按钮（隐藏文字与取消固定图钉），图标对齐工作区；关闭后恢复宿主默认的三行图标+文字列表' },
   { key: 'headerScroll', label: '页头横向滑动', hint: '窄屏下页头标题与 PTC/用量徽标保持单行，溢出部分左右滑动查看' },
   { key: 'turnRail', label: '轮次导航', hint: '对话右侧轮次刻度条：平时淡显，点击先预览轮次、再点同一刻度跳转' },
 ]
@@ -205,7 +206,7 @@ export function installXcPluginCard(ctx: unknown, react: Reactish): void {
             'span',
             { className: 'YyYd_a_headText' },
             react.createElement('span', { className: 'YyYd_a_name' }, '移动端适配'),
-            react.createElement('span', { className: 'YyYd_a_description' }, '移动端适配选项：滑动抽屉 / 市场兼容 / 刷新按钮 / PWA / 页头滑动 / 轮次导航'),
+            react.createElement('span', { className: 'YyYd_a_description' }, '移动端适配选项：滑动抽屉 / 市场兼容 / 刷新按钮 / PWA / 页头滑动 / 轮次导航 / 图标精简'),
           ),
           react.createElement(
             'svg',

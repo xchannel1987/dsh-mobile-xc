@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.19] - 2026-12-16
+
+### Fixed
+- **「抽屉图标精简展示」开关关不掉、关掉约 3 秒后自动弹回开启**：DSH 0.3.x 的设置热更新要求宿主插件
+  的 Config schema 能被其 schemastery 识别；本插件 host 侧此前打包的是 schemastery 3.18，设置值虽然会写进
+  profile，但运行中的宿主配置仍停留在旧值 true，并在约 3 秒内把旧快照推回客户端（localStorage 与
+  html[data-xc-panel-compact] 一起被覆盖回开启）。修复：依赖升级到 @deepseek-ai/schemastery ^3.20.0，
+  所有字段改用原生 .default(...).volatile()。**需重启 DSH** 让宿主加载新的 lib/index.js 后热更新才生效。
+- **精简模式图标仍偏左 3px、被放大成 18px**：同机安装的 dsh-power-xc 紧凑面板样式（给 panelList 加
+  padding-inline:3px、把 svg 放大到 18px）此前在移动端也生效，与 dsh-mobile-xc 的紧凑条叠加。现
+  misc.css 的紧凑规则显式 padding:0!important 与 svg 16px!important；并配套 dsh-power-xc 0.1.12 把它的
+  紧凑条限制在 >=1024px，<=1023px 统一由本插件 compactPanelIcons 控制。390px 实测：按钮 8/56/104 起、
+  40x40，16px 图标占 20..36px，与工作区文件夹图标 20..36px 逐像素重合。
+- **PC 宽侧栏图标偏左与图钉**：PC 宽侧栏的紧凑图标条属于 dsh-power-xc 的 compactPanelRows（非本插件
+  移动端规则）：dsh-power-xc 0.1.12 已修复 —— 紧凑时隐藏 panelTrailing 与「取消固定」图钉 panelUnpin、
+  去掉入口透明描边、padding-inline:4px，32px 按钮从 12px 起等距 36px，18px 图标中心 28px 与工作区图标对齐。
+
+## [0.6.18] - 2026-12-16
+
+### Added
+- **抽屉面板入口「图标精简展示」开关**（设置 → 插件 → dsh-mobile-xc：抽屉图标精简展示，默认开）：
+  config 新增 `compactPanelIcons`（客户端默认值 true + 宿主 schema volatile 默认 true），由
+  `effects/panel-compact.ts` 的 reconciler 任务投影为 `html[data-xc-panel-compact]` 总闸；
+  关闭后即时摘除属性，≤1023px 的紧凑样式整体不命中 → 恢复 DSH 宿主默认三行「图标+文字」列表与图钉。
+
+### Fixed
+- **精简模式下图标整体偏左、未与工作区对齐**：DSH 0.3.x 给每个面板入口新增了右侧 `panelTrailing` 槽
+  （即使为空也渲染 span），vendor 在 `(hover:hover)` 下给它 `min-width:31px`；与 16px 图标同挤进
+  插件压出的 40px 方形按钮后，图标被挤出按钮左缘（实测左缘 7.5px，工作区文件夹图标在 20px 处）。
+  修复：精简模式隐藏 `.hHd-Xa_panelTrailing`，并去掉入口/按钮的 `border-inline:3px` 透明描边——
+  按钮左缘 = 工作区行左缘 8px，16px 图标在 40px 按钮内居中 → 图标左缘 20px / 中心 28px，与工作区
+  文件夹图标逐像素对齐；三入口 40x40 等距 48px（按钮 8/56/104）。
+- **「取消固定」图钉改为仅在精简模式隐藏**：0.6.17 的移动端无条件隐藏改为跟随
+  `html[data-xc-panel-compact]`；关闭精简后按 vendor 规则恢复显示（宽行下有 vendor 的 padding-right 让位）。
+- selector-map：登记 `.hHd-Xa_panelTrailing`（optional），面板相关条目更新到 DSH 0.3.0-rc.2 验证。
+- 验证脚本 `scripts/verify-panel-pin.mjs` 升级为 `scripts/verify-panel-compact.mjs`：真实 vendor
+  侧栏/工作区 CSS + 插件 MISC_CSS 的 CDP 门禁 14 项（开/关/1023/1440 + 真实点击三入口右上角热区）。
+
 ## [0.6.17] - 2026-12-05
 
 ### Fixed
